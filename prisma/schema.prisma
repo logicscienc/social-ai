@@ -1,0 +1,65 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum ReviewStatus {
+  DRAFT
+  APPROVED
+  REJECTED
+}
+
+enum JobStatus {
+  QUEUED
+  SCHEDULED
+  PROCESSING
+  PUBLISHED
+  FAILED
+}
+
+enum Platform {
+  FACEBOOK
+  INSTAGRAM
+}
+
+model Post {
+  id        String       @id @default(cuid())
+  business  String
+  topic     String
+  audience  String
+  tone      String
+  caption   String
+  hashtags  String[]
+  cta       String
+  status    ReviewStatus @default(DRAFT)
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  history   Approval[]
+  jobs      PublishJob[]
+}
+
+model Approval {
+  id        String   @id @default(cuid())
+  postId    String
+  post      Post     @relation(fields: [postId], references: [id])
+  action    String
+  createdAt DateTime @default(now())
+}
+
+model PublishJob {
+  id             String    @id @default(cuid())
+  postId         String
+  post           Post      @relation(fields: [postId], references: [id])
+  platform       Platform
+  status         JobStatus @default(QUEUED)
+  scheduledAt    DateTime?
+  publishedAt    DateTime?
+  attempts       Int       @default(0)
+  error          String?
+  idempotencyKey String    @unique
+  createdAt      DateTime  @default(now())
+}
