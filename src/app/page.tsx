@@ -144,7 +144,7 @@ export default function Home() {
                 {["friendly", "professional", "festive", "motivating", "playful"].map((t) => <option key={t}>{t}</option>)}
               </select>
             </label>
-            <button className={`${main} w-full justify-center py-3 font-semibold`} disabled={busy} onClick={generate}>
+            <button className={`${main} w-full justify-center py-3 font-semibold cursor-pointer`} disabled={busy} onClick={generate}>
               <FiZap /> {busy ? "Generating..." : "Generate post"}
             </button>
           </section>
