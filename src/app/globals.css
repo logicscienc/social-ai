@@ -1,1 +1,11 @@
-@import "tailwindcss"
+@import "tailwindcss";
+
+button:not(:disabled),
+summary,
+select {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
