@@ -128,7 +128,7 @@ export default function Home() {
             <p className="text-sm text-slate-500">Tell us about your business and AI will draft the post.</p>
             <label className="block text-sm font-medium">
               Business details
-              <textarea rows={3} className={field} placeholder="A home bakery in Patna selling fresh cakes" value={form.business} onChange={(e) => setForm({ ...form, business: e.target.value })} />
+              <textarea rows={3} className={field} placeholder="A home bakery selling fresh cakes" value={form.business} onChange={(e) => setForm({ ...form, business: e.target.value })} />
             </label>
             <label className="block text-sm font-medium">
               Topic
