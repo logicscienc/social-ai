@@ -128,7 +128,7 @@ export default function Home() {
             <p className="text-sm text-slate-500">Tell us about your business and AI will draft the post.</p>
             <label className="block text-sm font-medium">
               Business details
-              <textarea rows={3} className={field} placeholder="A home bakery in Patna selling fresh cakes" value={form.business} onChange={(e) => setForm({ ...form, business: e.target.value })} />
+              <textarea rows={3} className={field} placeholder="A home bakery selling fresh cakes" value={form.business} onChange={(e) => setForm({ ...form, business: e.target.value })} />
             </label>
             <label className="block text-sm font-medium">
               Topic
@@ -144,7 +144,7 @@ export default function Home() {
                 {["friendly", "professional", "festive", "motivating", "playful"].map((t) => <option key={t}>{t}</option>)}
               </select>
             </label>
-            <button className={`${main} w-full justify-center py-3 font-semibold`} disabled={busy} onClick={generate}>
+            <button className={`${main} w-full justify-center py-3 font-semibold cursor-pointer`} disabled={busy} onClick={generate}>
               <FiZap /> {busy ? "Generating..." : "Generate post"}
             </button>
           </section>
