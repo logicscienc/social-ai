@@ -112,6 +112,3 @@ The current tests cover claim validation.
 - Tests for approval, retries and duplicate protection are still to be added.
 - Real Facebook and Instagram API integration is not included.
 
-## AI assistance
-
-AI coding tools were used while building this project.
